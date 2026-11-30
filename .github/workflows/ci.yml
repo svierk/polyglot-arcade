@@ -199,7 +199,7 @@ jobs:
     concurrency:
       group: org-validation-${{ github.ref }}
       cancel-in-progress: false
-    uses: svierk/salesforce-devops-starter-kit/.github/workflows/scratch-org-ci.yml@v1.8.0
+    uses: svierk/salesforce-devops-starter-kit/.github/workflows/scratch-org-ci.yml@v1.8.1
     with:
       build-script: build:ui-bundles
       deploy-agents: false # the Arcade Host lives in agent/ and is part of the acceptance
