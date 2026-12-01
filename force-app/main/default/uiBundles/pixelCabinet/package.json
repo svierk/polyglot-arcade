@@ -71,7 +71,7 @@
     "graphql": "^16.11.0",
     "graphql-codegen-typescript-operation-types": "^2.0.2",
     "jsdom": "^25.0.1",
-    "serve": "^14.2.5",
+    "serve": "^14.2.8",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.46.4",
     "vite": "^7.2.4",
