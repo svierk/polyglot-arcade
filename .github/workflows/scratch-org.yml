@@ -62,9 +62,12 @@ jobs:
 
       - name: Create Scratch Org
         id: scratch
-        uses: svierk/sfdx-create-scratch-org@v1.3.4
+        uses: svierk/sfdx-create-scratch-org@v1.4.0
         with:
           target-dev-hub: devhub
+          # The Dev Hub logs in through an external client app, which the scratch
+          # org signup can't replicate - the CLI's own connected app sets it up.
+          signup-connected-app: PlatformCLI
           definition-file: config/project-scratch-def.json
           duration-days: "1"
           alias: polyglot-arcade
