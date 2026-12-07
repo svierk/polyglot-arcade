@@ -71,7 +71,7 @@ jobs:
           eslint-command: npx eslint --no-error-on-unmatched-pattern "**/{aura,lwc}/**/*.js" --format json --output-file eslint-report.json
 
       - name: Run LWC Unit Tests
-        uses: svierk/sfdx-run-tests@v1.5.0
+        uses: svierk/sfdx-run-tests@v1.6.0
         with:
           apex: false
           lwc: true
@@ -199,7 +199,7 @@ jobs:
     concurrency:
       group: org-validation-${{ github.ref }}
       cancel-in-progress: false
-    uses: svierk/salesforce-devops-starter-kit/.github/workflows/scratch-org-ci.yml@v1.9.0
+    uses: svierk/salesforce-devops-starter-kit/.github/workflows/scratch-org-ci.yml@v1.10.0
     with:
       # The Dev Hub logs in through an external client app, which the scratch org
       # signup can't replicate - the CLI's own connected app sets up the new org.
