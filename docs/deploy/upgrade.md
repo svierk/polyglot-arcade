@@ -15,11 +15,11 @@ It deploys what is new, adds missing games, updates the existing ones by their *
 
 Coming from v1.0.x, it turns on the Headless Experience Layer beta - read its terms in **Setup → Headless Experience Layer Settings** first - and adds the [headless surface](/architecture/headless): the Apex tools, the HXL widgets, the MCP server and the External Client App **Polyglot Arcade MCP**. The permission set gains access to the two tool classes. At the end, the setup prints what Claude needs to [connect](/deploy/#connect-claude).
 
-Coming from v1.1.x, the org needs API version 68.0 (Winter '27), and the setup adds the [Arcade Host](/architecture/headless#the-arcade-host-in-lightning) if the org has Agentforce. A scratch org gets Agentforce only when it is created. To get the agent there, create a new one from `config/project-scratch-def.json`, and connect Claude again, because the MCP server URL and the OAuth client ID are different in every org.
+Coming from v1.1.x, the org needs API version 68.0 (Winter '27), and the setup adds the [Arcade Host](/architecture/headless#the-arcade-host-in-lightning) if the org has Agentforce. A scratch org gets Agentforce only when it is created. To get the agent there, create a new one from `config/project-scratch-def.json`, and connect Claude again, because the MCP server URL and the OAuth client ID are different in every org. A new org also needs [a registered agent](/deploy/#register-claude) for the sign-in.
 
 Coming from v1.2.0, there is nothing to do. The setup no longer assigns the licence _Agentforce (Default)_ and `CopilotSalesforceUser`, because the agent does not need them. Existing assignments can stay.
 
-Coming from v1.3.0 or earlier with Claude connected, run `npm run connect -- --target-org my-org` and compare the server URL with the one in your connector. The new URL contains the org's My Domain (`/v1/d/...`). Salesforce may retire the older one, so add the connector again with the new URL.
+Coming from v1.3.0 or earlier with Claude connected, run `npm run connect -- --target-org my-org` and compare the server URL with the one in your connector. The new URL contains the org's My Domain (`/v1/d/...`). Salesforce may retire the older one, so add the connector again with the new URL. The client ID stays the same.
 
 ## Leftovers of older versions
 

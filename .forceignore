@@ -15,3 +15,10 @@ node_modules/
 .DS_Store
 # Seed data is imported by scripts/org-setup.mjs, not deployed
 force-app/main/default/data/
+
+# The sign-in app for MCP clients. scripts/connect.mjs deploys it on its own,
+# because orgs reject new apps with the MCP scope since December 2026. Keep the
+# files here: moved out of force-app, the next deploy would delete the app from
+# orgs that track source, and it could not be created again.
+**/externalClientApps/polyglotArcadeMcp*
+**/extlClntApp*/polyglotArcadeMcp*
