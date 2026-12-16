@@ -79,7 +79,10 @@
     "vitest": "^4.1.0"
   },
   "overrides": {
+    "@graphql-tools/utils@<12": "^12.1.0",
     "lodash": "^4.18.1",
+    "minimatch@>=7": "^11.0.10",
+    "protobufjs": "^7.6.6",
     "undici": "^7.28.0"
   }
 }
