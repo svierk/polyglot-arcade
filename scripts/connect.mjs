@@ -145,15 +145,14 @@ if (!access) {
   ]);
 }
 
-// Sandboxes and scratch orgs sign in at test.salesforce.com, so MCP clients
-// need the sandbox variant of the server URL.
-const [org] = sf([
-  "data",
-  "query",
-  "--query",
-  "SELECT IsSandbox FROM Organization"
-]).records;
-const serverUrl = `https://api.salesforce.com/platform/mcp/v1/${org.IsSandbox ? "sandbox/" : ""}custom/${MCP_SERVER}`;
+// The server URL contains the org's My Domain: the host without
+// .my.salesforce.com, with dots as slashes. MCP clients then sign in at the
+// org's own login page. Setup shows the same URL under MCP Servers.
+const { instanceUrl } = sf(["org", "display"]);
+const myDomain = new URL(instanceUrl).hostname
+  .replace(/\.my\.salesforce\.com$/, "")
+  .replaceAll(".", "/");
+const serverUrl = `https://api.salesforce.com/platform/mcp/v1/d/${myDomain}/custom/${MCP_SERVER}`;
 
 // The OAuth client ID is the consumer key the platform generated for the
 // External Client App. It is a public identifier, not a secret. The retrieve

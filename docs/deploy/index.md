@@ -80,7 +80,7 @@ The [headless surface](/architecture/headless) answers in Claude (claude.ai and 
 
 ```
 Polyglot Arcade MCP server: active
-  Server URL:       https://api.salesforce.com/platform/mcp/v1/sandbox/custom/polyglotArcade
+  Server URL:       https://api.salesforce.com/platform/mcp/v1/d/<my-domain>/scratch/custom/polyglotArcade
   OAuth client ID:  3MVG9...
 ```
 
@@ -89,7 +89,7 @@ Polyglot Arcade MCP server: active
 3. Click **Connect** and log in to the org as a player - someone with the Polyglot Arcade Player permission set.
 4. Ask _"Who is this week's arcade champion?"_ or _"Show my arcade player card."_
 
-Production orgs and Developer Editions use the URL without `/sandbox`; the connect step picks the right one. A new External Client App can take up to 30 minutes before sign-in works. ChatGPT and Slackbot connect the same way, after their callback URL is added to the External Client App (**Setup → External Client App Manager → Polyglot Arcade MCP → OAuth Settings**).
+The URL contains your org's My Domain, so every org has its own. Setup shows it too, under **MCP Servers**. A new External Client App can take up to 30 minutes before sign-in works. ChatGPT and Slackbot connect the same way, after their callback URL is added to the External Client App (**Setup → External Client App Manager → Polyglot Arcade MCP → OAuth Settings**).
 
 ## Ask the Arcade Host {#ask-the-arcade-host}
 
