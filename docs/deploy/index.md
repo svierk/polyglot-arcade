@@ -51,10 +51,10 @@ npm run setup -- --target-org my-org
 
 1. **Preflight** - checks the API version, Multi-Framework, the headless prerequisites, Agentforce, default language, Hyperforce and Edge Network
 2. **Build** - installs and builds both UI bundles
-3. **Deploy** - turns on the Headless Experience Layer, then deploys the metadata, including the reports and the dashboard, the HXL widgets, the MCP server and the External Client App **Polyglot Arcade MCP** for MCP sign-in
+3. **Deploy** - turns on the Headless Experience Layer, then deploys the metadata, including the reports and the dashboard, the HXL widgets and the MCP server
 4. **Permission set** - assigns Polyglot Arcade Player to you
 5. **Data** - upserts the five games by their **Game Key** and the showcase Account **Pixel Pioneers Inc.** by its **Arcade Key**. Existing records are updated in place, so their scores survive
-6. **Connect** - stores the org-specific UI bundle URLs (read from their App Launcher entries) on the game records: the Pixel Cabinet URL and its `/embed` route on the React games, so the hub can launch them and the host LWC can embed them, and the hub URL on the Angular games, so the host LWC can link back to the lobby. Then it activates the MCP server and prints its URL and OAuth client ID
+6. **Connect** - stores the org-specific UI bundle URLs (read from their App Launcher entries) on the game records: the Pixel Cabinet URL and its `/embed` route on the React games, so the hub can launch them and the host LWC can embed them, and the hub URL on the Angular games, so the host LWC can link back to the lobby. Then it activates the MCP server, creates the External Client App **Polyglot Arcade MCP** for the sign-in if the org still accepts one, and prints the server URL and OAuth client ID
 7. **Agent** - publishes the [Arcade Host](/architecture/headless#the-arcade-host-in-lightning) if its Agent Script changed, activates it and gives you access. An org without Agentforce is skipped with a message
 8. **GraphQL** - fetches the org's GraphQL schema and generates the types of both UI bundles
 
@@ -80,16 +80,33 @@ The [headless surface](/architecture/headless) answers in Claude (claude.ai and 
 
 ```
 Polyglot Arcade MCP server: active
-  Server URL:       https://api.salesforce.com/platform/mcp/v1/sandbox/custom/polyglotArcade
+  Server URL:       https://api.salesforce.com/platform/mcp/v1/d/<my-domain>/scratch/custom/polyglotArcade
   OAuth client ID:  3MVG9...
 ```
 
+::: tip No client ID?
+Since December 2026, Salesforce accepts no new External Client App with the MCP scope. In a new org the connect step prints `OAuth client ID:  none`: [register Claude as an agent](#register-claude) first. An app from before keeps working until December 8, 2027. The setup leaves it untouched - do not delete it, because it cannot be created again.
+:::
+
 1. In Claude, open **Customize → Connectors → Add custom connector**, enter a name and the **Server URL**.
-2. Under OAuth client choose **Use your own OAuth client**, paste the **OAuth client ID** and leave the secret empty.
+2. Under OAuth client choose **Use your own OAuth client**, paste the **OAuth client ID** and leave the secret empty. For a registered agent, enter its consumer key and consumer secret.
 3. Click **Connect** and log in to the org as a player - someone with the Polyglot Arcade Player permission set.
 4. Ask _"Who is this week's arcade champion?"_ or _"Show my arcade player card."_
 
-Production orgs and Developer Editions use the URL without `/sandbox`; the connect step picks the right one. A new External Client App can take up to 30 minutes before sign-in works. ChatGPT and Slackbot connect the same way, after their callback URL is added to the External Client App (**Setup → External Client App Manager → Polyglot Arcade MCP → OAuth Settings**).
+The URL contains your org's My Domain, so every org has its own. Setup shows it too, under **MCP Servers**. A new External Client App can take up to 30 minutes before sign-in works. With an External Client App from before December 2026, ChatGPT and Slackbot connect the same way, after their callback URL is added to it (**Setup → External Client App Manager → Polyglot Arcade MCP → OAuth Settings**).
+
+### Register Claude as an agent {#register-claude}
+
+Salesforce creates the sign-in app when you register an agent in the **Headless Toolkit** app.
+
+1. Give yourself access: `sf org assign permset -n HeadlessToolkitManage -o my-org`. Players do not need it.
+2. Open **Headless Toolkit** from the App Launcher, choose **Register an agent** and enter a name.
+3. Choose **On a provider's server** for claude.ai and the desktop app, or **On a user's local machine** for an agent that signs in on your computer.
+4. Keep **With Salesforce (OAuth)** and enter the redirect URL: `https://claude.ai/api/mcp/auth_callback` for claude.ai. A local agent takes only a `localhost` address.
+5. Optionally pick **Polyglot Arcade Player** as the permission set, and choose **Don't assign a scope**.
+6. Open the agent under **Agent Identity** and copy its **Consumer Key**, for claude.ai also the **Consumer Secret**.
+
+Checked in a scratch org in December 2026 with a local agent: sign-in, tools and widgets work, also for a player with only the Polyglot Arcade Player permission set. The claude.ai connector itself was not tried with a registered agent yet. In production, Salesforce requires usage-based billing for this, see [its setup guide](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/setup-overview.html).
 
 ## Ask the Arcade Host {#ask-the-arcade-host}
 
