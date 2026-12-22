@@ -51,7 +51,7 @@ The launch target is the **App URL** of the React game record, which the setup s
 
 The `arcadeGameHost` LWC frames the cabinet's `/embed` route. The cabinet has the player's session and saves the round itself. Admins pick the game in Lightning App Builder; on an Account record page such as **Arcade Account** every round is attributed to that Account.
 
-<img class="shot" src="/images/account-page.png" alt="The Arcade Account page of Pixel Pioneers Inc. in the Arcade Floor app: the embedded Pixel Cabinet offers Block Drop and Pellet Chase, the host card names pattern 3 in its footer, and the Account Champions leaderboard lists the rounds played on this Account" />
+<img class="shot" src="/images/account-page.webp" alt="The Arcade Account page of Pixel Pioneers Inc. in the Arcade Floor app: the embedded Pixel Cabinet offers Block Drop and Pellet Chase, the host card names pattern 3 in its footer, and the Account Champions leaderboard lists the rounds played on this Account" />
 
 The setup seeds the showcase Account **Pixel Pioneers Inc.**, and the hub lobby links its page from Block Drop and Pellet Chase - _or embedded on the Pixel Pioneers Inc. Account page ↗_. Rounds played there show up in the Account's leaderboard and carry the Account on the score record.
 
@@ -108,7 +108,7 @@ Nothing is configured per game beyond its `Arcade_Game__c` record:
 
 ## Tech X-ray
 
-<img class="shot" src="/images/tech-xray.png" alt="Hub lobby with the Tech X-ray switched on: the badge explains pattern 1 of the Angular hub, the game cards show blueprints with their patterns, framework, surface, who saves the score and the data path" />
+<img class="shot" src="/images/tech-xray.webp" alt="Hub lobby with the Tech X-ray switched on: the badge explains pattern 1 of the Angular hub, the game cards show blueprints with their patterns, framework, surface, who saves the score and the data path" />
 
 The patterns are visible in the running app, under the same names and numbers:
 

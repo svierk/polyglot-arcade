@@ -6,7 +6,7 @@ description: The headless surface of Polyglot Arcade - the Hall of Fame and a pl
 
 Players ask, the arcade answers in the chat. The **headless surface** brings the Hall of Fame and a player card to AI clients such as Claude and ChatGPT - without a UI bundle, a Lightning page or frontend code of its own. It is built with the Salesforce **Headless Experience Layer** (HXL, beta): a widget is declared once in JSON, and every client that supports MCP Apps renders it natively. Inside the org, the Agentforce agent [Arcade Host](#the-arcade-host-in-lightning) answers with the same widgets.
 
-<img class="shot" src="/images/hxl-hall-of-fame.png" alt="The Arcade Hall of Fame widget: a crown, the title Hall of Fame with an All time badge, 14 rounds by 3 players, then one row per game with a gold medal, the champion's initials, the game, the champion and their rounds, and the best score - Block Drop, Pellet Chase, Four in a Row, Brick Breaker and Snake - and the buttons Play in the arcade and My player card" />
+<img class="shot" src="/images/hxl-hall-of-fame.webp" alt="The Arcade Hall of Fame widget: a crown, the title Hall of Fame with an All time badge, 14 rounds by 3 players, then one row per game with a gold medal, the champion's initials, the game, the champion and their rounds, and the best score - Block Drop, Pellet Chase, Four in a Row, Brick Breaker and Snake - and the buttons Play in the arcade and My player card" />
 
 The other surfaces show the same data in three frameworks. This one shows it with no UI of its own: the arcade only says what to show, and the client decides how it looks. [ADR 0003](/decisions/0003-headless-surface) and [ADR 0004](/decisions/0004-arcade-host-agent) have the reasons.
 
@@ -42,7 +42,7 @@ The MCP server is hosted by Salesforce at `api.salesforce.com`. The client signs
 
 The Hall of Fame here ranks **players**, one row each with their best round. The hall of fame in the hub ranks **rounds**. In a chat, "who is the champion?" is a question about players.
 
-<img class="shot" src="/images/hxl-player-card.png" alt="The Arcade Player Card widget for Sam Spinner: initials avatar, 6 rounds in 5 of 5 games and a progress bar, Personal bests with rank, rounds and best score per game, Last rounds with game, date, surface and score, and a Hall of Fame button" />
+<img class="shot" src="/images/hxl-player-card.webp" alt="The Arcade Player Card widget for Sam Spinner: initials avatar, 6 rounds in 5 of 5 games and a progress bar, Personal bests with rank, rounds and best score per game, Last rounds with game, date, surface and score, and a Hall of Fame button" />
 
 The buttons use the two actions HXL offers: `action/openLink` opens the hub from the **App URL** that the setup stores on the Angular games, and `action/sendMessage` posts a new message as the player, for example _"Show my Polyglot Arcade player card."_ The client answers it with the other tool, so the widgets lead to each other without a line of client-specific code.
 
@@ -52,7 +52,7 @@ The screenshots show the widgets as the HXL renderer draws them, which the MCP s
 
 The **Arcade Host** is an Agentforce employee agent. It opens in the Agentforce panel of Lightning, answers the same questions with the same data and shows the same widgets - from the same widget JSON as in Claude.
 
-<img class="shot" src="/images/agentforce-panel.png" alt="The Arcade Floor app with the Snake page and the open Agentforce panel of the Arcade Host: the question Show the Block Drop high scores, a one-sentence answer, and the Hall of Fame widget for Block Drop with Ada Pixelquest, Sam Spinner and Grace Bytebrook, their medals, rounds and best scores, and the buttons Play in the arcade and My player card" />
+<img class="shot" src="/images/agentforce-panel.webp" alt="The Arcade Floor app with the Snake page and the open Agentforce panel of the Arcade Host: the question Show the Block Drop high scores, a one-sentence answer, and the Hall of Fame widget for Block Drop with Ada Pixelquest, Sam Spinner and Grace Bytebrook, their medals, rounds and best scores, and the buttons Play in the arcade and My player card" />
 
 ```mermaid
 sequenceDiagram
