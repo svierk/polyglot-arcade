@@ -5,7 +5,7 @@
 [![Release](https://img.shields.io/github/v/release/svierk/polyglot-arcade?sort=semver)](https://github.com/svierk/polyglot-arcade/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-<img src="./images/lobby.png" alt="Polyglot Arcade lobby in the magenta arcade hall: game cards with pixel-art teaser marquees, each saying where its game lives, the cabinet games also linking to the Pixel Pioneers Inc. Account page" width="900"/>
+<img src="./images/lobby.webp" alt="Polyglot Arcade lobby in the magenta arcade hall: game cards with pixel-art teaser marquees, each saying where its game lives, the cabinet games also linking to the Pixel Pioneers Inc. Account page" width="900"/>
 
 A retro arcade that runs on the Salesforce Platform and shows **Salesforce Multi-Framework** end to end: an **Angular** app and a **React** app live side by side in one org, share the same CRM data and embed into Lightning pages as **microfrontends** - next to an **LWC OSS** game that is hosted outside Salesforce altogether. A **headless** surface brings the same data to AI: Claude, ChatGPT and an **Agentforce** agent in Lightning show the Hall of Fame as **Salesforce Headless Experience Layer** (HXL) widgets.
 
@@ -58,7 +58,7 @@ _"Who is this week's champion?"_ - Claude and ChatGPT answer with the Hall of Fa
 
 _"I want to play a round of Snake"_ works too: the widget opens the game where it saves its rounds. Four in a Row is played right in the chat, with the game and the score on the server.
 
-<img src="./images/hxl-hall-of-fame.png" alt="The Arcade Hall of Fame HXL widget: the champion of every game with medal, initials, rounds and best score, and the buttons Play in the arcade and My player card" width="600"/>
+<img src="./images/hxl-hall-of-fame.webp" alt="The Arcade Hall of Fame HXL widget: the champion of every game with medal, initials, rounds and best score, and the buttons Play in the arcade and My player card" width="600"/>
 
 ## 🚀 Quickstart
 
