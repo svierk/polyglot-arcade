@@ -36,7 +36,7 @@ describe("resolveLink", () => {
     ],
     ["/games", "index.md", site("games.md")],
     ["../../README.md", "decisions/0001-surface-roles.md", repo("README.md")],
-    ["../images/lobby.png", "games.md", repo("images/lobby.png")],
+    ["../images/lobby.webp", "games.md", repo("images/lobby.webp")],
     [
       "../force-app/main/default/lwc/arcadeGameHost",
       "concepts.md",
