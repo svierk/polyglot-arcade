@@ -241,3 +241,36 @@ html.mermaid-dialog-open {
 html.image-zoom-open {
   overflow: hidden;
 }
+
+/* The raised surfaces that raised.css puts on cards, tables and code blocks. */
+:root {
+  --raised-bg: linear-gradient(180deg, #ffffff, #faf6fd);
+  --raised-border: #e6dcf0;
+  --raised-edge: inset 0 1px 0 #fff;
+  --raised-shadow:
+    0 1px 2px rgba(60, 20, 90, 0.05), 0 8px 24px rgba(60, 20, 90, 0.05);
+  --raised-glow: 0 10px 32px rgba(162, 28, 175, 0.18);
+  --raised-hover: rgba(162, 28, 175, 0.05);
+  --raised-accent: linear-gradient(90deg, #c026d3, #7c3aed 45%, #0891b2);
+  --raised-rim: #c026d3;
+  --raised-planet: #f0dcf7;
+  --raised-light-1: rgba(192, 38, 211, 0.15);
+  --raised-light-2: rgba(8, 145, 178, 0.12);
+}
+
+.dark {
+  --raised-bg: linear-gradient(
+    180deg,
+    rgba(37, 30, 78, 0.86),
+    rgba(16, 16, 42, 0.94)
+  );
+  --raised-border: #2d2856;
+  --raised-edge: inset 0 1px 0 rgba(225, 190, 255, 0.12);
+  --raised-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  --raised-glow: 0 8px 32px rgba(232, 121, 249, 0.2);
+  --raised-hover: rgba(232, 121, 249, 0.07);
+  --raised-rim: #f0abfc;
+  --raised-planet: #33205f;
+  --raised-light-1: rgba(192, 80, 240, 0.2);
+  --raised-light-2: rgba(34, 211, 238, 0.1);
+}

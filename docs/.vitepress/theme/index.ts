@@ -4,6 +4,7 @@ import ImageZoom from "./components/ImageZoom.vue";
 import MermaidDiagram from "./components/MermaidDiagram.vue";
 import TeaserMarquee from "./components/TeaserMarquee.vue";
 import "./custom.css";
+import "./raised.css";
 
 export default {
   extends: DefaultTheme,
