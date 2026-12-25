@@ -274,3 +274,19 @@ html.image-zoom-open {
   --raised-light-1: rgba(192, 80, 240, 0.2);
   --raised-light-2: rgba(34, 211, 238, 0.1);
 }
+
+/* The living background (background-scene.ts), as "r, g, b".
+ * Magenta hub, cyan cabinet, blue floor and the green of the headless surface. */
+:root {
+  --scene-a: 162, 28, 175;
+  --scene-b: 14, 116, 144;
+  --scene-c: 29, 78, 216;
+  --scene-d: 4, 120, 87;
+}
+
+.dark {
+  --scene-a: 232, 121, 249;
+  --scene-b: 34, 211, 238;
+  --scene-c: 96, 165, 250;
+  --scene-d: 52, 211, 153;
+}
