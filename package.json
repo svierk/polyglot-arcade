@@ -56,7 +56,7 @@
     "lint-staged": "^17.7.1",
     "mermaid": "^13.0.0",
     "prettier": "^3.10.3",
-    "prettier-plugin-apex": "^2.4.0",
+    "prettier-plugin-apex": "^3.0.0",
     "vitepress": "^1.6.4",
     "vitepress-plugin-llms": "^1.15.0"
   },
